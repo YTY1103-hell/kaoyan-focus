@@ -21,7 +21,7 @@ jobs:
           exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
           bin="$app/Contents/MacOS/$exe"
           lipo -info "$bin"
-          lipo -verify_arch arm64 x86_64 "$bin"
+          lipo "$bin" -verify_arch arm64 x86_64
           "$bin" > yu.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat yu.log' EXIT
